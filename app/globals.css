@@ -1,0 +1,339 @@
+:root {
+  --halo-primary: #89f7fe;
+  --halo-secondary: #66a6ff;
+  --halo-dark: #0a1326;
+  --halo-light: #f5f8ff;
+  --halo-accent: #4fffd7;
+  --halo-highlight: rgba(102, 166, 255, 0.35);
+  --font-heading: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-heading);
+  background: radial-gradient(circle at top, rgba(102, 166, 255, 0.2) 0%, transparent 60%),
+    radial-gradient(circle at bottom, rgba(79, 255, 215, 0.1) 0%, transparent 55%),
+    var(--halo-dark);
+  color: var(--halo-light);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+main {
+  width: min(960px, 90vw);
+  margin: 3rem auto;
+}
+
+.halo-card {
+  position: relative;
+  border-radius: 32px;
+  padding: clamp(2.5rem, 5vw, 4rem);
+  background: rgba(11, 21, 45, 0.7);
+  border: 1px solid rgba(137, 247, 254, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(24px) saturate(130%);
+  overflow: hidden;
+}
+
+.halo-card::before,
+.halo-card::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+}
+
+.halo-card::before {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(137, 247, 254, 0.35), transparent 60%);
+  top: -180px;
+  right: -120px;
+}
+
+.halo-card::after {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(79, 255, 215, 0.4), transparent 55%);
+  bottom: -160px;
+  left: -80px;
+}
+
+.halo-header {
+  display: grid;
+  gap: 1rem;
+}
+
+.halo-title {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--halo-primary);
+  text-shadow: 0 0 35px rgba(102, 166, 255, 0.45);
+}
+
+.halo-subtitle {
+  font-family: var(--font-mono);
+  color: rgba(245, 248, 255, 0.75);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.halo-grid {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.halo-panel {
+  padding: 1.75rem;
+  border-radius: 20px;
+  border: 1px solid rgba(137, 247, 254, 0.15);
+  background: rgba(14, 29, 55, 0.7);
+  position: relative;
+  overflow: hidden;
+  transition: transform 250ms ease, border-color 250ms ease, background 250ms ease;
+}
+
+.halo-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(137, 247, 254, 0.15), transparent 65%);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.halo-panel:hover {
+  transform: translateY(-6px);
+  border-color: rgba(137, 247, 254, 0.4);
+  background: rgba(19, 36, 70, 0.85);
+}
+
+.halo-panel:hover::before {
+  opacity: 1;
+}
+
+.halo-panel h3 {
+  font-size: 1.2rem;
+  color: var(--halo-primary);
+  margin-bottom: 0.75rem;
+}
+
+.halo-panel p {
+  font-family: var(--font-mono);
+  color: rgba(245, 248, 255, 0.7);
+  line-height: 1.6;
+}
+
+.cta-row {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.halo-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(137, 247, 254, 0.3);
+  color: var(--halo-light);
+  background: rgba(14, 29, 55, 0.65);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+  cursor: pointer;
+}
+
+.halo-button::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(120deg, rgba(102, 166, 255, 0.35), rgba(79, 255, 215, 0.25));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.halo-button:hover {
+  transform: translateY(-3px);
+  border-color: transparent;
+  background: rgba(19, 36, 70, 0.9);
+}
+
+.halo-button:hover::after {
+  opacity: 1;
+}
+
+.halo-scanline {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 12px,
+    rgba(137, 247, 254, 0.04) 12px,
+    rgba(137, 247, 254, 0.04) 14px
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: scan 14s linear infinite;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.halo-orbit {
+  position: absolute;
+  top: -120px;
+  left: calc(50% - 120px);
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid rgba(137, 247, 254, 0.25);
+  filter: drop-shadow(0 0 35px rgba(102, 166, 255, 0.45));
+  animation: orbit 24s linear infinite;
+}
+
+.halo-orbit::before,
+.halo-orbit::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  inset: 20%;
+  border: 1px dashed rgba(137, 247, 254, 0.25);
+  animation: core-pulse 6s ease-in-out infinite alternate;
+}
+
+.halo-orbit::after {
+  inset: 35%;
+  animation-duration: 8s;
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate3d(1, 1, 0, 35deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotate3d(1, 1, 0, 35deg) rotateZ(360deg);
+  }
+}
+
+@keyframes core-pulse {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+.halo-footer {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  color: rgba(245, 248, 255, 0.5);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.halo-footer span {
+  position: relative;
+}
+
+.signal-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.signal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--halo-accent);
+  box-shadow: 0 0 12px rgba(79, 255, 215, 0.75);
+  animation: ping 1.6s ease-in-out infinite;
+}
+
+@keyframes ping {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .halo-card {
+    padding: 2rem;
+  }
+
+  .halo-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
